@@ -199,9 +199,9 @@ row[0].metric("Total Spend", money(kpis["spend"]), delta_label(deltas["spend"]),
 row[1].metric("Total Revenue", money(kpis["revenue"]), delta_label(deltas["revenue"]))
 row[2].metric("Blended ROAS", f"{kpis['roas']:.2f}x", delta_label(deltas["roas"]))
 # For CPA lower is better -> invert delta colouring.
-row[3].metric("Avg CPA", money(kpis["cpa"], 2), delta_label(deltas["cpa"]), delta_color="inverse")
+row[3].metric("Blended CPA", money(kpis["cpa"], 2), delta_label(deltas["cpa"]), delta_color="inverse")
 row[4].metric("Total Conversions", f"{kpis['conversions']:,.0f}", delta_label(deltas["conversions"]))
-row[5].metric("Avg CTR", pct(kpis["ctr"]), delta_label(deltas["ctr"]))
+row[5].metric("Blended CTR", pct(kpis["ctr"]), delta_label(deltas["ctr"]))
 
 st.markdown("---")
 
@@ -403,13 +403,15 @@ def build_takeaways(df: pd.DataFrame) -> list[str]:
             insights.append(
                 f"📊 Shifting **{worst['channel']}**'s {money_md(worst['spend'])} spend toward "
                 f"**{best['channel']}**-level efficiency could unlock roughly "
-                f"**{money_md(uplift)}** in incremental revenue."
+                f"**{money_md(uplift)}** in incremental revenue "
+                f"(an upper bound: it assumes efficiency holds as spend grows, "
+                f"while real returns usually diminish)."
             )
 
     totals = du.compute_kpis(df)
     insights.append(
         f"📈 Blended account ROAS is **{totals['roas']:.2f}x** with a **{totals['ctr'] * 100:.2f}%** "
-        f"CTR and **{money_md(totals['cpa'])}** average CPA across the selection."
+        f"CTR and **{money_md(totals['cpa'])}** blended CPA across the selection."
     )
     return insights
 

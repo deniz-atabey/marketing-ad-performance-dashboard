@@ -18,8 +18,8 @@ chart and table updates instantly.
 
 ## ✨ Features
 
-- **Six KPI cards** — Total Spend, Total Revenue, Blended ROAS, Avg CPA, Total
-  Conversions and Avg CTR — each with a **period-over-period delta** (the
+- **Six KPI cards** — Total Spend, Total Revenue, Blended ROAS, Blended CPA, Total
+  Conversions and Blended CTR — each with a **period-over-period delta** (the
   selected window vs. the immediately preceding window of equal length).
 - **Interactive Plotly charts** (hover, zoom, pan), all reacting to the filters:
   - Spend vs. revenue over time (**dual-axis** line)
@@ -28,7 +28,8 @@ chart and table updates instantly.
   - **CPA vs. ROAS efficiency map** (bubble scatter, bubble size = spend)
 - **Sortable campaign table** with every base and derived metric.
 - **Auto-generated "Key Takeaways"** — best/worst channel, most efficient
-  campaign and a budget-reallocation hint, all computed from the *filtered* data.
+  campaign and a budget-reallocation hint (an upper-bound estimate that assumes
+  efficiency holds as spend grows), all computed from the *filtered* data.
 - **Consistent metrics by design** — every ratio (CTR, CPC, CPA, CVR, ROAS, CPM)
   is computed in one place from summed base metrics, so the cards, charts and
   table can never disagree.
@@ -91,6 +92,12 @@ a channel's CTR is always `sum(clicks)/sum(impressions)` for that channel and
 the blended CTR is the same formula over the whole selection — no averaged
 ratios, no inconsistent totals.
 
+> **Reading the channel comparison:** Google Ads includes *Brand Search*, which
+> captures people already searching for the brand and converts far better than
+> prospecting traffic. Its blended ROAS is therefore not a like-for-like
+> comparison with the other channels; filter out Brand Search to compare
+> acquisition efficiency fairly.
+
 ---
 
 ## 🚀 Run locally
@@ -152,7 +159,8 @@ Streamlit Community Cloud hosts the app for free directly from a GitHub repo.
 
 ## 🔁 Regenerating the data
 
-The dataset is fully reproducible (fixed NumPy seed). To regenerate it:
+The dataset is fully reproducible: a fixed NumPy seed (42) and a fixed end
+date (20 Jun 2026, set by `END_DATE` in `generate_data.py`). To regenerate it:
 
 ```bash
 python generate_data.py

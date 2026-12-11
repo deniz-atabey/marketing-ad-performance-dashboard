@@ -45,6 +45,8 @@ import pandas as pd
 # --------------------------------------------------------------------------- #
 SEED = 42
 PERIOD_DAYS = 182  # ~6 months, an exact number of whole weeks
+# Fixed end date so regenerating reproduces the committed CSV exactly.
+END_DATE = date(2026, 6, 20)
 
 # Base column schema emitted to CSV (all additive).
 BASE_COLUMNS = [
@@ -201,7 +203,7 @@ def generate(
     of the current working directory (important on Streamlit Cloud).
     """
     rng = np.random.default_rng(SEED)
-    end_date = end_date or date.today()
+    end_date = end_date or END_DATE
     dates = _build_dates(end_date, days)
 
     df = generate_campaigns(rng, dates)
